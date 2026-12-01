@@ -941,13 +941,13 @@ impl MediaFeatureComparison {
     }
   }
 
-  fn negate(&self) -> MediaFeatureComparison {
+  fn negate(&self) -> Option<MediaFeatureComparison> {
     match self {
-      MediaFeatureComparison::GreaterThan => MediaFeatureComparison::LessThanEqual,
-      MediaFeatureComparison::GreaterThanEqual => MediaFeatureComparison::LessThan,
-      MediaFeatureComparison::LessThan => MediaFeatureComparison::GreaterThanEqual,
-      MediaFeatureComparison::LessThanEqual => MediaFeatureComparison::GreaterThan,
-      MediaFeatureComparison::Equal => MediaFeatureComparison::Equal,
+      MediaFeatureComparison::GreaterThan => Some(MediaFeatureComparison::LessThanEqual),
+      MediaFeatureComparison::GreaterThanEqual => Some(MediaFeatureComparison::LessThan),
+      MediaFeatureComparison::LessThan => Some(MediaFeatureComparison::GreaterThanEqual),
+      MediaFeatureComparison::LessThanEqual => Some(MediaFeatureComparison::GreaterThan),
+      MediaFeatureComparison::Equal => None,
     }
   }
 }
@@ -1162,7 +1162,7 @@ where
     match self {
       QueryFeature::Range { name, operator, value } => Some(QueryFeature::Range {
         name: (*name).clone(),
-        operator: operator.negate(),
+        operator: operator.negate()?,
         value: value.clone(),
       }),
       _ => None,

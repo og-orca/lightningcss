@@ -9883,6 +9883,32 @@ mod tests {
       "#},
     );
 
+    test(
+      r#"
+        @media not (width = 240px) {
+          .foo {
+            color: chartreuse;
+          }
+        }
+      "#,
+      indoc! { r#"
+        @media not (width = 240px) {
+          .foo {
+            color: #7fff00;
+          }
+        }
+      "#},
+    );
+
+    minify_test(
+      "@media screen and not (width = 240px) { .foo { color: red } }",
+      "@media screen and not (width=240px){.foo{color:red}}",
+    );
+    minify_test(
+      "@media (not (width = 240px)) and (height > 5px) { .foo { color: red } }",
+      "@media (not (width=240px)) and (height>5px){.foo{color:red}}",
+    );
+
     prefix_test(
       r#"
         @media (width < 240px) and (hover) {
